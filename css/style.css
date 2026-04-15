@@ -1,0 +1,168 @@
+:root {
+  --primary: #101011;
+  --bg: #5c1a92;
+  --text: #060707f5;
+  --done: #94a3b8;
+  --white: #d0dd1c;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+header {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+#toggleDark {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+/* LAYOUT */
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* LISTA */
+.tasks ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.tasks li {
+  background: var(--white);
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* ANIMAÇÃO */
+  animation: fadeIn 0.3s ease;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tasks li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tasks li.done span {
+  text-decoration: line-through;
+  color: var(--done);
+}
+
+.task-actions button {
+  margin-left: 5px;
+  background: #e2e8f0;
+  color: black;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+/* DARK MODE */
+body.dark {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+body.dark header {
+  background: #1e293b;
+}
+
+body.dark .tasks li {
+  background: #1e293b;
+}
+
+body.dark input {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+/* ANIMAÇÃO DA PÁGINA */
+body {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: pageEnter 0.6s ease forwards;
+}
+
+@keyframes pageEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
